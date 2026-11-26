@@ -51,7 +51,11 @@ impl Engine {
         }
     }
 
-    #[allow(clippy::too_many_lines)]
+    #[allow(
+        clippy::missing_errors_doc,
+        clippy::missing_panics_doc,
+        clippy::too_many_lines
+    )]
     pub fn main_loop(&mut self) -> Result<(), Box<dyn core::error::Error>> {
         let (report_tx, report_rx) = crossbeam_channel::unbounded();
 

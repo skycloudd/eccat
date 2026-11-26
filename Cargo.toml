@@ -10,11 +10,11 @@ assert_size = "0.2.0"
 chrono = { version = "0.4.45", default-features = false }
 const-str = { version = "1.1.0", features = ["proc"] }
 cozy-chess = "0.3.4"
-crossbeam-channel = "0.5.16"
+crossbeam-channel = "0.5.17"
 pdqsort = "1.0.3"
 vampirc-uci = "0.11.1"
 
-[target.'cfg(not(windows))'.dependencies]
+[target.'cfg(not(target_env = "msvc"))'.dependencies]
 tikv-jemallocator = { version = "0.7.0", optional = true }
 
 [profile.full]
@@ -24,14 +24,13 @@ lto = "fat"
 panic = "abort"
 
 [features]
-default = ["jemalloc"]
-jemalloc = ["dep:tikv-jemallocator"]
+default = []
 pext = ["cozy-chess/pext"]
 
 [build-dependencies]
-anyhow = "1.0.103"
-vergen = { version = "10.0.1", features = ["build", "rustc", "si"] }
-vergen-git2 = "10.0.1"
+anyhow = "1.0.105"
+vergen = { version = "10.1.0", features = ["build", "rustc", "si"] }
+vergen-git2 = "10.1.0"
 
 [lints.rust]
 missing_debug_implementations = "warn"
@@ -42,7 +41,3 @@ pedantic = { level = "warn", priority = -1 }
 nursery = { level = "warn", priority = -1 }
 alloc_instead_of_core = "warn"
 std_instead_of_core = "warn"
-missing_errors_doc = "allow"
-missing_panics_doc = "allow"
-module_name_repetitions = "allow"
-useless_let_if_seq = "allow"

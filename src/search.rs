@@ -278,6 +278,7 @@ fn negamax(
     }
 
     let mut tt_value = None;
+    #[allow(clippy::useless_let_if_seq)]
     let mut tt_move = None;
 
     if let Some(data) = refs.transposition_table.probe(refs.board.hash()) {
