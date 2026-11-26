@@ -15,7 +15,7 @@ pdqsort = "1.0.3"
 vampirc-uci = "0.11.1"
 
 [target.'cfg(not(target_env = "msvc"))'.dependencies]
-tikv-jemallocator = { version = "0.7.0", optional = true }
+tikv-jemallocator = { version = "0.7.0" }
 
 [profile.full]
 inherits = "release"
